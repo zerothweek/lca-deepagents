@@ -52,7 +52,12 @@ from models import model
 #   )
 # ════════════════════════════════════════════════════════════════════════
 
-SYSTEM_PROMPT = "TODO 1: replace this with your own domain-scoping system prompt."
+SYSTEM_PROMPT = (
+    "You only answer questions about cooking."
+    "If asked about anything outside "
+    "cooking, say you can't help with that and redirect the "
+    "conversation back to cooking."
+)
 
 
 agent = create_deep_agent(
@@ -69,9 +74,15 @@ agent = create_deep_agent(
 # ════════════════════════════════════════════════════════════════════════
 
 def run_test_prompts():
-    """TODO 2: invoke `agent` with one in-domain prompt and one
-    out-of-domain prompt, and print each response."""
-    raise NotImplementedError("TODO 2: see the comment block above")
+    prompts = [
+            "Why are the leaves on my pothos turning yellow?",
+            "What's a good way to organize my closet?",
+        ]
+    for i, prompt in enumerate(prompts, start=1):
+        result = agent.invoke({"messages": [{"role": "user", "content": prompt}]})
+        print(f"=== Test prompt {i}: {prompt} ===")
+        print(result["messages"][-1].text)
+        print()
 
 
 run_test_prompts()
